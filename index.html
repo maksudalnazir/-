@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>যৌতুক ক্যালকুলেটর</title>
+    <style>
+        /* General Styles */
+        body {
+            background-color: black;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            border: 2px solid #007bff;
+            border-radius: 15px;
+            background-color: #000;
+        }
+
+        h1 {
+            color: #007bff;
+            margin-bottom: 30px;
+        }
+
+        .question {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .result-text {
+            color: white;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+
+        /* Button/Option Styles */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            transform: scale(1.02);
+        }
+
+        input[type="number"] {
+            padding: 12px;
+            width: 80%;
+            border-radius: 5px;
+            border: 1px solid #007bff;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        /* Navigation */
+        .page {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>যৌতুক ক্যালকুলেটর</h1>
+
+        <div id="page1" class="page active">
+            <p class="question">আপনি কি পুরুষ?</p>
+            <button onclick="showPage('page2')">হ্যাঁ</button>
+        </div>
+
+        <div id="page2" class="page">
+            <p class="question">আপনি কি একজন .....?</p>
+            <div class="btn-container">
+                <button onclick="showResult('আপনি যৌতুকের জন্য যোগ্য নন।')">১) ছাত্র</button>
+                <button onclick="showPage('pageGovt')">২) সরকারি চাকরিজীবী</button>
+                <button onclick="showPage('pageNonGovt')">৩) বেসরকারি চাকরিজীবী</button>
+                <button onclick="showResult('আপনার যৌতুকের পরিমাণ: ৭৫,০০০ টাকা')">৪) ব্যবসায়ী</button>
+                <button onclick="showPage('pageUnemployed')">৫) বেকার</button>
+            </div>
+        </div>
+
+        <div id="pageGovt" class="page">
+            <p class="question">আপনার মাসিক বেতন লিখুন:</p>
+            <input type="number" id="salaryInput" placeholder="বেতনের পরিমাণ লিখুন">
+            <br>
+            <button onclick="calculateGovt()">হিসাব করুন</button>
+        </div>
+
+        <div id="pageNonGovt" class="page">
+            <p class="question">আপনার কি নিজস্ব বাড়ি, জমি এবং গাড়ি আছে?</p>
+            <div class="btn-container">
+                <button onclick="showResult('আপনার যৌতুকের পরিমাণ: ৫০,০০০ টাকা')">হ্যাঁ</button>
+                <button onclick="showResult('আপনার যৌতুকের পরিমাণ: ১০,০০০ টাকা')">না</button>
+            </div>
+        </div>
+
+        <div id="pageUnemployed" class="page">
+            <p class="question" style="font-size: 1.2rem;">
+                আপনার বিয়ে করার প্রয়োজন নেই। আর যদি খুব শখ থাকে তবে আপনাকে যৌতুক দিতে হবে এবং আপনাকে "ঘর জামাই" থাকতে হবে।
+            </p>
+            <button onclick="location.reload()">আবার শুরু করুন</button>
+        </div>
+
+        <div id="pageResult" class="page">
+            <div id="resultOutput" class="result-text"></div>
+            <br><br>
+            <button onclick="location.reload()" style="background-color: #444;">হোম পেজে ফিরে যান</button>
+        </div>
+    </div>
+
+    <script>
+        // পেজ পরিবর্তন করার ফাংশন
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // ফলাফল দেখানোর ফাংশন
+        function showResult(text) {
+            document.getElementById('resultOutput').innerText = text;
+            showPage('pageResult');
+        }
+
+        // সরকারি চাকরিজীবীর হিসাব
+        function calculateGovt() {
+            const salary = document.getElementById('salaryInput').value;
+            if (!salary) {
+                alert("অনুগ্রহ করে আপনার বেতনের পরিমাণ লিখুন।");
+                return;
+            }
+            
+            if (parseInt(salary) < 25000) {
+                showResult("আপনার যৌতুকের পরিমাণ: ৫০,০০০ টাকা");
+            } else {
+                showResult("আপনার যৌতুকের পরিমাণ: ১ লাখ ৫০ হাজার টাকা");
+            }
+        }
+    </script>
+</body>
+</html>
